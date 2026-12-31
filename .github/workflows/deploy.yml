@@ -1,0 +1,62 @@
+name: Deploy
+
+# The button: Actions > Deploy > Run workflow, on main. It builds the site and
+# sends it to the server, as `make build` and `make deploy` do.
+#
+# It needs these secrets (Settings > Secrets and variables > Actions):
+#   LFTP_LOGIN, LFTP_FQDN, LFTP_PASSWORD   the same as in .env
+#   LFTP_KNOWN_HOSTS                       the server's key, so that the password
+#                                          is only ever sent to that server:
+#                                          ssh-keygen -F <LFTP_FQDN>
+
+on:
+  workflow_dispatch:
+
+# Never two at once, and never stop one halfway
+concurrency: deploy
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Install
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+
+      - name: Build
+        run: make build
+
+      - name: Check the page weight
+        run: make measure
+
+      - name: Deploy
+        env:
+          LFTP_LOGIN: ${{ secrets.LFTP_LOGIN }}
+          LFTP_FQDN: ${{ secrets.LFTP_FQDN }}
+          LFTP_PASSWORD: ${{ secrets.LFTP_PASSWORD }}
+          LFTP_KNOWN_HOSTS: ${{ secrets.LFTP_KNOWN_HOSTS }}
+        run: |
+          for name in LFTP_LOGIN LFTP_FQDN LFTP_PASSWORD LFTP_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The secret $name is missing: see .github/workflows/deploy.yml"
+              exit 1
+            fi
+          done
+          mkdir -p ~/.ssh
+          printf '%s\n' "$LFTP_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          make deploy
