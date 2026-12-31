@@ -26,8 +26,8 @@
     "gray-matter": "^4.0.3",
     "http-server": "^14.1.1",
     "marked": "^18.0.4",
-    "sharp": "^0.33.4",
+    "sharp": "^0.35.6",
     "vite": "^8.0.14",
-    "vite-ssr-i18n-basic": "^3.0.0"
+    "vite-ssr-i18n-basic": "^3.7.0"
   }
 }
