@@ -47,16 +47,12 @@ clean: ## Remove node_modules, dist, .tmp, and the lockfile
 # Develop
 # =============================================================================
 
-.PHONY: blog
-blog: ## Convert src/blog/*.md → src/pages/blog*.eta via marked
-	node scripts/build-blog.mjs
-
 .PHONY: dev
-dev: blog ## Start the Vite dev server (HMR, /en /fr)
+dev: ## Start the Vite dev server (HMR, /en /fr)
 	npx vite
 
 .PHONY: build
-build: blog ## Build the production site to dist/
+build: ## Build the production site to dist/
 	npx vite build
 	@# Move /<locale>/blog.html into /<locale>/blog/index.html. The plugin
 	@# always emits flat .html files; with a /blog/ directory containing

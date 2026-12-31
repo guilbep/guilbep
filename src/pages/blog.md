@@ -1,6 +1,7 @@
 ---
 title: "Blog — Pierre Guilbert"
 description: "Notes, references, and good ideas — Pierre Guilbert's blog."
+layout: /layouts/blog # puts the list of posts where the marker is
 ---
 
 # Blog

@@ -1,0 +1,10 @@
+<ol class="post-list">
+<% for (const { path, title, frontmatter } of pagesIn('blog').filter((post) => !post.frontmatter.draft)) { %>
+  <li>
+    <a class="post-link" href="<%= path %>"><span class="post-title"><%= title %></span><% if (frontmatter.date) { %><time class="post-date" datetime="<%= frontmatter.date %>"><%= frontmatter.date %></time><% } %></a>
+<% if (frontmatter.description) { %>
+    <p class="post-desc"><%= frontmatter.description %></p>
+<% } %>
+  </li>
+<% } %>
+</ol>
