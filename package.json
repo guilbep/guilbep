@@ -20,7 +20,6 @@
   },
   "homepage": "https://pierreguilbert.com",
   "devDependencies": {
-    "http-server": "^14.1.1",
     "sharp": "^0.35.6",
     "vite": "^8.0.14",
     "vite-ssr-i18n-basic": "^4.1.0"
