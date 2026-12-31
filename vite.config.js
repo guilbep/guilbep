@@ -21,6 +21,7 @@ export default defineConfig({
       emit404s: true,
       emitWebmanifest: false,
       linkRewrite: "off",
+      markdown: { layout: "/layouts/article" },
     }),
     {
       name: "virtual-entry",
