@@ -71,10 +71,6 @@ build: ## Build the production site to dist/
 preview: ## Serve the built dist/ on http://localhost:3001
 	npx vite preview --port 3001
 
-.PHONY: serve-dist
-serve-dist: ## Serve dist/ via http-server (no SPA fallback)
-	npx http-server dist --port 3001 -b
-
 # =============================================================================
 # Quality
 # =============================================================================
