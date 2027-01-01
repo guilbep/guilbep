@@ -1,12 +1,12 @@
 {
   "name": "pierreguilbert.com",
   "version": "2.0.0",
-  "description": "Personal site of Pierre Guilbert — multi-locale static build using vite-ssr-i18n-basic.",
+  "description": "Personal site of Pierre Guilbert — multi-locale static build using Plumelet.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite-ssr-i18n-basic build",
-    "preview": "vite preview --port 3001",
+    "dev": "plumelet dev",
+    "build": "make build",
+    "preview": "plumelet preview --port 3001",
     "favicons": "node scripts/favicons.mjs"
   },
   "repository": {
@@ -20,8 +20,6 @@
   },
   "homepage": "https://pierreguilbert.com",
   "devDependencies": {
-    "sharp": "^0.35.6",
-    "vite": "^8.0.14",
-    "vite-ssr-i18n-basic": "^4.3.0"
+    "sharp": "^0.35.6"
   }
 }

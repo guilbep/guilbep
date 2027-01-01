@@ -13,8 +13,6 @@ DOCKER_CONFIG_PATH := $(shell pwd)
 
 # FILES can be overridden to target specific files (for git hooks / partial formats).
 FILES ?= .
-# .eta intentionally omitted: prettier has no Eta parser, so listing it
-# would imply formatting that doesn't actually happen.
 PRETTIER_FILES := $(filter %.css %.json %.md %.mjs %.js,$(FILES))
 
 # =============================================================================
@@ -30,13 +28,8 @@ help: ## Show available targets
 # =============================================================================
 
 .PHONY: install
-install: ## Install npm dependencies
+install: ## Install npm dependencies (only the image scripts need them)
 	npm install --ignore-scripts
-
-.PHONY: link
-link: ## (Local dev) re-link the sibling vite-ssr-i18n-basic checkout
-	npm link vite-ssr-i18n-basic
-	@echo "✓ node_modules/vite-ssr-i18n-basic → local checkout"
 
 .PHONY: clean
 clean: ## Remove node_modules, dist, .tmp, and the lockfile
@@ -47,15 +40,18 @@ clean: ## Remove node_modules, dist, .tmp, and the lockfile
 # Develop
 # =============================================================================
 
+# One program makes the site: Plumelet, 0.1.3 or later. To install it, see
+# https://github.com/guilbep/plumelet
+
 .PHONY: dev
-dev: ## Start the Vite dev server (HMR, /en /fr)
+dev: ## Show the site with its drafts, and each change to it
 	plumelet dev
 
 .PHONY: build
 build: ## Build the production site to dist/
 	plumelet
-	@# Move /<locale>/blog.html into /<locale>/blog/index.html. The plugin
-	@# always emits flat .html files; with a /blog/ directory containing
+	@# Move /<locale>/blog.html into /<locale>/blog/index.html. Plumelet
+	@# emits flat .html files; with a /blog/ directory containing
 	@# posts, Apache mod_dir picks the directory first and 403s without an
 	@# index. Putting the page inside the directory resolves cleanly.
 	@for loc in en fr; do \
@@ -173,5 +169,7 @@ deploy: ## Mirror dist/ to the SFTP host defined in .env (lftp).
 	@# Explicitly remove known-stale paths first (mirror doesn't delete by default).
 	@# /<locale>/blog.html got promoted into /<locale>/blog/index.html on this
 	@# build; leaving the flat file around would let Apache pick the wrong target.
+	@# Drafts too: the old build put them online.
+	@drafts="$$(node scripts/remove-drafts.mjs)" || exit 1; \
 	lftp "sftp://$$LFTP_LOGIN@$$LFTP_FQDN" --env-password \
-		-e "rm -f /pierreguilbert.com/en/blog.html; rm -f /pierreguilbert.com/fr/blog.html; rm -f /pierreguilbert.com/en/site.webmanifest; rm -f /pierreguilbert.com/fr/site.webmanifest; rm -f /pierreguilbert.com/pierreguilbert.vcf; rm -f /pierreguilbert.com/PierreGuilbertCV_english.pdf; rm -f /pierreguilbert.com/PierreGuilbertCV_french.pdf; mirror -R -c -P=10 dist/ /pierreguilbert.com; bye"
+		-e "$$drafts rm -f /pierreguilbert.com/en/blog.html; rm -f /pierreguilbert.com/fr/blog.html; rm -f /pierreguilbert.com/en/site.webmanifest; rm -f /pierreguilbert.com/fr/site.webmanifest; rm -f /pierreguilbert.com/pierreguilbert.vcf; rm -f /pierreguilbert.com/PierreGuilbertCV_english.pdf; rm -f /pierreguilbert.com/PierreGuilbertCV_french.pdf; mirror -R -c -P=10 dist/ /pierreguilbert.com; bye"
