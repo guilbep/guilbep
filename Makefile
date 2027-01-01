@@ -40,8 +40,8 @@ clean: ## Remove node_modules, dist, .tmp, and the lockfile
 # Develop
 # =============================================================================
 
-# One program makes the site: Plumelet, 0.1.3 or later. To install it, see
-# https://github.com/guilbep/plumelet
+# One program makes the site: Plumelet, 0.1.3 or later. To install or update it:
+#   curl -fsSL https://raw.githubusercontent.com/guilbep/plumelet/main/install.sh | sh
 
 .PHONY: dev
 dev: ## Show the site with its drafts, and each change to it
