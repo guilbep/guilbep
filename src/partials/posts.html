@@ -1,10 +1,10 @@
 <ol class="post-list">
-{{ each post in pages blog }}{{ if post.draft }}{{ else }}
+{{ each post in pages blog }}
   <li>
-    <a class="post-link" href="{{ post.path }}"><span class="post-title">{{ post.title }}</span>{{ if post.date }}<time class="post-date" datetime="{{ post.date }}">{{ post.date }}</time>{{ end }}</a>
+    <a class="post-link" href="{{ post.path }}"><span class="post-title">{{ if post.draft }}[draft] {{ end }}{{ post.title }}</span>{{ if post.date }}<time class="post-date" datetime="{{ post.date }}">{{ post.date }}</time>{{ end }}</a>
 {{ if post.description }}
     <p class="post-desc">{{ post.description }}</p>
 {{ end }}
   </li>
-{{ end }}{{ end }}
+{{ end }}
 </ol>
