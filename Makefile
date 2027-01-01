@@ -53,7 +53,7 @@ dev: ## Start the Vite dev server (HMR, /en /fr)
 
 .PHONY: build
 build: ## Build the production site to dist/
-	npx vite build
+	npx vite-ssr-i18n-basic build
 	@# Move /<locale>/blog.html into /<locale>/blog/index.html. The plugin
 	@# always emits flat .html files; with a /blog/ directory containing
 	@# posts, Apache mod_dir picks the directory first and 403s without an
