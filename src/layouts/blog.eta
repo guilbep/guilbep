@@ -1,2 +1,0 @@
-<% layout('/layouts/article') %>
-<%~ body.replace('<!-- posts -->', () => include('/partials/posts')) %>

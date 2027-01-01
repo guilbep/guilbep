@@ -28,3 +28,4 @@ yarn-error.log*
 .env
 public/dist
 pierreguilbert/dist/*
+/.plumelet

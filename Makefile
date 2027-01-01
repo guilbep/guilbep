@@ -49,11 +49,11 @@ clean: ## Remove node_modules, dist, .tmp, and the lockfile
 
 .PHONY: dev
 dev: ## Start the Vite dev server (HMR, /en /fr)
-	npx vite
+	plumelet dev
 
 .PHONY: build
 build: ## Build the production site to dist/
-	npx vite-ssr-i18n-basic build
+	plumelet
 	@# Move /<locale>/blog.html into /<locale>/blog/index.html. The plugin
 	@# always emits flat .html files; with a /blog/ directory containing
 	@# posts, Apache mod_dir picks the directory first and 403s without an
@@ -69,7 +69,7 @@ build: ## Build the production site to dist/
 
 .PHONY: preview
 preview: ## Serve the built dist/ on http://localhost:3001
-	npx vite preview --port 3001
+	plumelet preview --port 3001
 
 # =============================================================================
 # Quality
