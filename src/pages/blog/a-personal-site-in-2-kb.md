@@ -1,14 +1,17 @@
 ---
 title: "A personal site in 2 KB"
 description: "How pierreguilbert.com lands at ~2 KB gzipped per page — inline CSS, no JS, no fonts, no JavaScript runtime, one round-trip."
-draft: true
+date: 2027-01-01
+draft: false
 ---
 
 [← back to blog](..)
 
-# A personal site in 2 KB (WIP)
+# A personal site in 2 KB
 
 *Case study — pierreguilbert.com is the site you're reading. The numbers below are real and the techniques are reproducible.*
+
+_Update, January 2027: [Plumelet](https://github.com/guilbep/plumelet) makes this site now. The text describes it as it was with vite-ssr-i18n-basic._
 
 ## TL;DR
 
@@ -111,11 +114,11 @@ But the effect becomes dramatically more visible on satellite links.
 
 Geostationary (GEO) satellites orbit at roughly:
 
-35{,}786\ \mathrm{km}
+35,786 km
 
 above the equator. A signal has to travel from Earth to orbit and back multiple times during a TCP exchange, producing a practical baseline RTT of roughly:
 
-500\text{–}600\ \mathrm{ms}
+500–600 ms
 
 before terrestrial routing or processing overhead is even considered.
 
@@ -179,7 +182,7 @@ The 14 KB number is a TCP-IW=10 artefact. QUIC's initial flight is also typicall
 
 ## Try it yourself
 
-The site's source is small enough to read: [github.com/guilbep/pierreguilbert.com](https://github.com/guilbep/pierreguilbert.com). The plugin is [vite-ssr-i18n-basic](https://github.com/guilbep/vite-ssr-i18n-basic). The build commands that produced the numbers above:
+The site's source is small enough to read: [github.com/guilbep/guilbep](https://github.com/guilbep/guilbep). The plugin is [vite-ssr-i18n-basic](https://github.com/guilbep/vite-ssr-i18n-basic). The build commands that produced the numbers above:
 
 ```bash
 make build       # vite build + post-build CO₂ injection

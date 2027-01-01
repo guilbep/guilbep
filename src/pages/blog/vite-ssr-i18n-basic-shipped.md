@@ -1,14 +1,17 @@
 ---
 title: "vite-ssr-i18n-basic, shipped"
 description: "A tiny Vite + Eta plugin that turns locale JSON + .eta templates into a multi-locale static site under 3 KB per page."
-draft: true
+date: 2027-01-01
+draft: false
 ---
 
 [← back to blog](..)
 
 # vite-ssr-i18n-basic, shipped
 
-_Case-study draft — first-hand from the migration that produced this post itself._
+_Case study — first-hand from the migration that produced this post itself._
+
+_Update, January 2027: [Plumelet](https://github.com/guilbep/plumelet) makes this site now. The text describes it as it was with vite-ssr-i18n-basic._
 
 ## TL;DR
 

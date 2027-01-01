@@ -1,7 +1,8 @@
 ---
 title: "Fractal Patterns: SVG backgrounds with contrast you can trust"
 description: "Repeating SVG tiles from seeded math or your own image. A WCAG 2.2 worst-case contrast check. The bytes and CO₂ of every export."
-draft: true
+date: 2027-01-01
+draft: false
 ---
 
 [← back to blog](..)
@@ -110,7 +111,7 @@ You can also turn your own drawing, image or SVG file into a motif. Your image s
 
 - The tool: [patterns.pierreguilbert.com/fractal-patterns](https://patterns.pierreguilbert.com/)
 - The studio: [patterns.pierreguilbert.com/studio.html](https://patterns.pierreguilbert.com/studio.html)
-- The source: [github.com/guilbep/fractal-patterns](https://github.com/guilbep/fractal-patterns)
+- The source: [github.com/guilbep/patterns](https://github.com/guilbep/patterns)
 
 The tool is free. If it saves you time, you can [sponsor the work on GitHub](https://github.com/sponsors/guilbep).
 
