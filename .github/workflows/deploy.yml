@@ -34,8 +34,8 @@ jobs:
 
       - name: Install
         env:
-          PLUMELET: 0.1.5
-          PLUMELET_SHA256: 573540af30723fd5d87cf03142347843bd8864c8718040d5d477eb2982d7ef1e
+          PLUMELET: 0.1.6
+          PLUMELET_SHA256: bc2cb46913f68c8ce6cd7c48dbbe725e2017d4290d15667fb9d315dccd4d18d9
         run: |
           curl -fsSL -o "$RUNNER_TEMP/plumelet.tar.gz" "https://github.com/guilbep/plumelet/releases/download/v$PLUMELET/plumelet-linux-x64.tar.gz"
           echo "$PLUMELET_SHA256  $RUNNER_TEMP/plumelet.tar.gz" | sha256sum -c
