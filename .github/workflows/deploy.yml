@@ -33,8 +33,13 @@ jobs:
           node-version: 24.x
 
       - name: Install
+        env:
+          PLUMELET: 0.1.8
+          PLUMELET_SHA256: 532cc4fe782a608a42c97068213c471b70704853fbd2ad040c648e870a4e368f
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          curl -fsSL -o "$RUNNER_TEMP/plumelet.tar.gz" "https://github.com/guilbep/plumelet/releases/download/v$PLUMELET/plumelet-linux-x64.tar.gz"
+          echo "$PLUMELET_SHA256  $RUNNER_TEMP/plumelet.tar.gz" | sha256sum -c
+          sudo tar xzf "$RUNNER_TEMP/plumelet.tar.gz" -C /usr/local/bin plumelet
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
 

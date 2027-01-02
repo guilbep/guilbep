@@ -1,4 +1,0 @@
-<% layout('/layouts/main') %>
-<article class="prose">
-<%~ body %>
-</article>

@@ -1,0 +1,7 @@
+{
+  "siteUrl": "https://pierreguilbert.com",
+  "defaultLocale": "en",
+  "layout": "article",
+  "rewriteLinks": false,
+  "webManifest": false
+}

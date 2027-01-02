@@ -1,0 +1,19 @@
+<header class="top">
+  <a class="mark" href="{{ url landing_page }}" aria-label="Home">PG</a>
+  <nav class="page-nav" aria-label="Sections">
+    {{ each item in menu }}
+      <a href="{{ item.path }}"{{ if page.key == item.key }} aria-current="page"{{ end }}>{{ item.title }}</a>
+    {{ end }}
+  </nav>
+  <nav class="socials" aria-label="Social links">
+    <a href="{{ t links.github }}" rel="me noopener">github</a>
+    <a href="{{ t links.email }}">email</a>
+  </nav>
+  <nav class="locales" aria-label="{{ t language_switcher.label }}">
+    {{ each l in languages }}
+      {{ if l != locale }}
+        <a href="{{ here l }}" hreflang="{{ l }}" lang="{{ l }}">{{ t language_switcher.[l] }}</a>
+      {{ end }}
+    {{ end }}
+  </nav>
+</header>
